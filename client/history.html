@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史记录 - 劳动争议胜诉率预估</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            ← 返回首页
+        </a>
+
+        <header class="header">
+            <h1>📋 历史分析记录</h1>
+            <p>查看所有历史案件分析结果</p>
+        </header>
+
+        <main class="card">
+            <div class="history-header">
+                <h2 id="totalCount">共 0 条记录</h2>
+                <button id="clearHistoryBtn" class="btn btn-outline">
+                    🗑️ 清空历史
+                </button>
+            </div>
+
+            <div id="emptyHistory" class="empty-history">
+                <div class="empty-history-icon">📭</div>
+                <h3>暂无历史记录</h3>
+                <p>您还没有进行过案件分析</p>
+                <a href="index.html" class="btn" style="margin-top: 20px; display: inline-block;">
+                    开始分析
+                </a>
+            </div>
+
+            <div id="historyContent" class="hidden">
+                <ul id="historyList" class="history-list">
+                </ul>
+
+                <div id="pagination" class="pagination">
+                    <button id="prevBtn" disabled>上一页</button>
+                    <span id="paginationInfo" class="pagination-info">第 1 页 / 共 1 页</span>
+                    <button id="nextBtn" disabled>下一页</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initHistoryPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劳动争议胜诉率预估 - 法律援助中心</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>⚖️ 劳动争议胜诉率预估系统</h1>
+            <p>基于法律法规的智能分析工具，助力法律援助决策</p>
+            <div style="margin-top: 15px;">
+                <a href="history.html" style="color: white; text-decoration: underline; opacity: 0.9;">
+                    📋 查看历史记录
+                </a>
+            </div>
+        </header>
+
+        <main class="card">
+            <form id="caseForm">
+                <section class="form-section">
+                    <h2>案件基本信息</h2>
+                    
+                    <div class="form-group">
+                        <label for="workYears">工作年限（年）<span class="required">*</span></label>
+                        <input type="number" id="workYears" name="workYears" 
+                               class="form-input" 
+                               min="0" max="50" step="0.5" 
+                               placeholder="请输入工作年限，例如：3.5"
+                               required>
+                        <p class="hint">不满1年按实际月数折算，例如：3年6个月输入3.5</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>是否签订劳动合同？<span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option" data-value="true">
+                                <input type="radio" name="hasContract" value="true" required>
+                                <span>✓ 有劳动合同</span>
+                            </label>
+                            <label class="radio-option" data-value="false">
+                                <input type="radio" name="hasContract" value="false">
+                                <span>✗ 无劳动合同</span>
+                            </label>
+                        </div>
+                        <p class="hint">劳动合同是证明劳动关系最直接的证据</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unpaidSalary">欠薪金额（元）<span class="required">*</span></label>
+                        <input type="number" id="unpaidSalary" name="unpaidSalary" 
+                               class="form-input" 
+                               min="0" step="1" 
+                               placeholder="请输入欠薪金额，例如：50000"
+                               required>
+                        <p class="hint">如无欠薪请输入0，经济补偿金另行计算</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>是否有相关证据？<span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option" data-value="true">
+                                <input type="radio" name="hasEvidence" value="true" required>
+                                <span>✓ 有证据</span>
+                            </label>
+                            <label class="radio-option" data-value="false">
+                                <input type="radio" name="hasEvidence" value="false">
+                                <span>✗ 无证据</span>
+                            </label>
+                        </div>
+                        <p class="hint">证据包括：工资条、考勤记录、工作邮件、聊天记录、工牌等</p>
+                    </div>
+                </section>
+
+                <div id="warningMessage" class="warning-message hidden"></div>
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <button type="submit" class="btn btn-full">
+                    📊 开始分析
+                </button>
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>正在分析案件数据，请稍候...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

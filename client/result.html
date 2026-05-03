@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分析结果 - 劳动争议胜诉率预估</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">
+            ← 返回重新分析
+        </a>
+
+        <header class="header">
+            <h1>📋 案件分析结果</h1>
+            <p>基于法律法规的智能分析报告</p>
+        </header>
+
+        <main>
+            <div class="result-card">
+                <div id="winRateLevel" class="level-badge">胜诉率等级</div>
+                <h2>预估胜诉率</h2>
+                <div class="win-rate-container">
+                    <span id="winRateValue" class="win-rate-value">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="winRateDescription" class="win-rate-label">
+                    分析描述
+                </p>
+
+                <div class="compensation-box">
+                    <div class="compensation-label">预估赔偿金额</div>
+                    <div id="compensationValue" class="compensation-value">
+                        ¥0
+                    </div>
+                </div>
+            </div>
+
+            <div class="card factors-section">
+                <h2>📊 各因素影响权重分析</h2>
+                <div id="weightExplanation" class="weight-explanation hidden">
+                    <p><strong>💡 权重说明：</strong></p>
+                    <p>• 基础胜诉率为 <strong>50%</strong>（代表中性案件）</p>
+                    <p>• 每个因素对胜诉率的影响以 <strong>±%</strong> 显示（如 +30% 表示胜诉率增加30个百分点）</p>
+                    <p>• <strong>权重占比</strong> 表示该因素在所有影响因素中的相对重要程度</p>
+                    <p>• 最终胜诉率 = 基础胜率 + 各因素影响值（已限制在0-100%范围内）</p>
+                </div>
+                <ul id="factorsList" class="factors-list">
+                </ul>
+            </div>
+
+            <div class="card compensation-breakdown">
+                <h2>💰 赔偿金额明细</h2>
+                <ul id="compensationList" class="breakdown-list">
+                </ul>
+            </div>
+
+            <div class="card similar-cases-section hidden" id="similarCasesSection">
+                <h2>🔍 相似案例检索</h2>
+                <div id="similarCasesInfo" class="similar-cases-info">
+                    <p>以下是与当前案件最相似的 <strong>前3个</strong> 历史案例，供您参考：</p>
+                </div>
+                <ul id="similarCasesList" class="similar-cases-list">
+                </ul>
+                <div id="noSimilarCases" class="no-similar-cases hidden">
+                    <div class="empty-history-icon">📭</div>
+                    <p>暂无相似历史案例</p>
+                    <p style="font-size: 0.85rem; color: #888; margin-top: 8px;">
+                        （需要至少有1条历史记录才能进行相似案例匹配）
+                    </p>
+                </div>
+            </div>
+
+            <div class="card legal-basis">
+                <h2>📚 相关法律依据</h2>
+                <div id="legalBasisList">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="index.html" class="btn btn-outline">
+                    🔄 重新分析
+                </a>
+                <button id="shareBtn" class="btn">
+                    📋 查看详情
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
